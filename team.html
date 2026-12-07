@@ -1,95 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body><title>Shoreline Analytics Team</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-  /* Layout concept: the legend block of a survey sheet. One ruled row per team member; the rings repeat the
-     process numbers of the data flow diagram so every role can be found on it. */
-  :root {
-    --paper: #F0F4F3; --surface: #FAFCFB; --sea: #D8E7EA; --ink: #0E2A33; --ink2: #4A6670; --line: #8AA3AA; --mag: #B01E63;
-    --f-head: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
-    --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --paper: #091317; --surface: #0E1D23; --sea: #15333D; --ink: #D5E7EB; --ink2: #8DA6AE; --line: #3C5A64; --mag: #FF6FA8; color-scheme: dark; }
-  }
-  :root[data-theme="dark"] { --paper: #091317; --surface: #0E1D23; --sea: #15333D; --ink: #D5E7EB; --ink2: #8DA6AE; --line: #3C5A64; --mag: #FF6FA8; color-scheme: dark; }
-
-  body { background: var(--paper); color: var(--ink); font-family: var(--f-mono); font-size: 12px; line-height: 1.5;
-         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 26px 30px; }
-  .wrap { max-width: 1190px; margin: 0 auto; }
-  .sheet { position: relative; border: 1px solid var(--ink); padding: 26px 26px 26px; }
-  .sheet::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--ink); pointer-events: none; }
-  .tk { position: absolute; pointer-events: none; }
-  .tk.t, .tk.b { left: 0; right: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 40px); }
-  .tk.l, .tk.r { top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 40px); }
-  .tk.t { top: 0; } .tk.b { bottom: 0; } .tk.l { left: 0; } .tk.r { right: 0; }
-
-  .inner { padding: 14px 18px 6px; }
-  .k { font-family: var(--f-head); font-weight: 500; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); margin: 0 0 6px; }
-  h1 { font-family: var(--f-head); font-weight: 600; font-size: 52px; line-height: .95; letter-spacing: .01em; text-transform: uppercase; margin: 0 0 22px; }
-
-  .row { display: grid; grid-template-columns: minmax(180px, 250px) 1fr minmax(210px, 300px); gap: 8px 32px; padding: 20px 0; border-top: 1px solid var(--ink); align-items: start; }
-  .row:last-child { border-bottom: 1px solid var(--ink); }
-  .who h2 { font-family: var(--f-head); font-weight: 600; font-size: 30px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 6px; }
-  .who p { margin: 0; color: var(--ink2); font-size: 11.5px; }
-  .does h3, .rings h3 { font-family: var(--f-head); font-weight: 500; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); margin: 0 0 6px; }
-  .does ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .does li { padding-left: 15px; position: relative; font-size: 12px; }
-  .does li::before { content: ""; position: absolute; left: 1px; top: .55em; width: 5px; height: 5px; border: 1px solid var(--ink2); transform: rotate(45deg); }
-  .dl { margin: 8px 0 0 !important; font-family: var(--f-head); font-weight: 500; font-size: 13px !important; letter-spacing: .12em; text-transform: uppercase; color: var(--mag) !important; }
-  .does h3 + ul + h3 { margin-top: 14px; }
-  .ring-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .ring { width: 58px; height: 58px; border-radius: 50%; border: 1.4px solid var(--ink); background: var(--surface); display: grid; place-items: center; position: relative;
-          font-family: var(--f-head); font-weight: 600; font-size: 17px; letter-spacing: .05em; color: var(--ink2); }
-  .ring::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px solid var(--line); }
-  .ring.pend { border-style: dashed; border-color: var(--ink2); }
-  .ring.pend::before { border-style: dashed; }
-  .ring small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; white-space: nowrap; font-family: var(--f-mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0; color: var(--ink2); }
-  .ring-row { padding-bottom: 14px; }
-  .note { margin: 18px 0 0; color: var(--ink2); font-size: 11px; display: flex; gap: 20px; flex-wrap: wrap; }
-  .note i { display: inline-block; width: 18px; height: 0; border-top: 1.5px solid var(--ink); vertical-align: middle; margin-right: 7px; }
-  .note i.d { border-top-style: dashed; border-color: var(--ink2); }
-
-  .row { animation: rise .6s cubic-bezier(.2,.7,.2,1) calc(var(--i) * .08s) backwards; }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-  @media (prefers-reduced-motion: reduce) { .row { animation: none; } }
-  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } h1 { font-size: 40px; } .inner { padding-inline: 4px; } }
-</style>
-
-<div class="wrap">
-  <div class="sheet">
-    <i class="tk t"></i><i class="tk b"></i><i class="tk l"></i><i class="tk r"></i>
-    <div class="inner">
-      <p class="k">Alexandria coast · 2018–2026</p>
-      <h1>Who does what</h1>
-
-      <section class="row" style="--i:0">
-        <div class="who"><h2>Asmaa Bahaa</h2><p>Data ingestion</p></div>
-        <div class="does"><h3>Main technical task</h3><ul><li>Script that downloads and filters the Sentinel-2 scenes</li></ul><h3>Documents owned</h3><ul><li>Project plan and Gantt chart</li><li>Class diagram and state diagram</li><li>Final presentation</li></ul></div>
-        <div class="rings"><h3>On the data flow</h3><div class="ring-row"><div class="ring">1.0</div></div></div>
-      </section>
-      <section class="row" style="--i:1">
-        <div class="who"><h2>Doha Yehia</h2><p>Shoreline extraction</p></div>
-        <div class="does"><h3>Main technical task</h3><ul><li>NDWI calculation, water/land mask and shoreline extraction: one shoreline line per sector and year</li><li>Erosion rate per transect and per sector (shoreline change 2018–2026 in m/yr), statistical reliability and the Landsat 9 check</li></ul><h3>Documents owned</h3><ul><li>Literature review and NDWI algorithm description</li><li>Sequence diagram</li><li>README</li></ul></div>
-        <div class="rings"><h3>On the data flow</h3><div class="ring-row"><div class="ring">2.0</div><div class="ring">4.0</div></div></div>
-      </section>
-      <section class="row" style="--i:2">
-        <div class="who"><h2>Hagar Arafa</h2><p>PostGIS database</p></div>
-        <div class="does"><h3>Main technical task</h3><ul><li>PostGIS database with 7 tables: sectors, 205 shoreline segments, 145 transect rates, the Landsat 9 check, risk limits, confidence settings and the risk results</li><li>Loading scripts for the shorelines and the transect results, with row counts checked before saving</li><li>Risk class (5 USGS classes) and confidence score (6 weighted parts) calculated in SQL, so a limit or a weight can change without touching the code</li></ul><h3>Documents owned</h3><ul><li>ER diagram</li><li>Logical and physical schema</li><li>Data flow diagram and activity diagram</li></ul></div>
-        <div class="rings"><h3>On the data flow</h3><div class="ring-row"><div class="ring">3.0</div><div class="ring">5.0</div></div></div>
-      </section>
-      <section class="row" style="--i:3">
-        <div class="who"><h2>Nourhan Fathy</h2><p>Dashboard</p></div>
-        <div class="does"><h3>Main technical task</h3><ul><li>Streamlit/Folium dashboard: map, year slider, risk markers, KPI cards, GeoJSON export</li></ul><h3>Documents owned</h3><ul><li>Requirements and user stories</li><li>Use case diagram, wireframes and UI guidelines</li><li>User manual</li></ul></div>
-        <div class="rings"><h3>On the data flow</h3><div class="ring-row"><div class="ring">6.0</div></div></div>
-      </section>
-      <section class="row" style="--i:4">
-        <div class="who"><h2>Shahd Abdelnasser</h2><p>API and deployment</p></div>
-        <div class="does"><h3>Main technical task</h3><ul><li>Flask API with two endpoints</li><li>Docker Compose setup</li><li>Automated tests</li></ul><h3>Documents owned</h3><ul><li>Test plan and bug reports</li><li>API documentation</li><li>Deployment and component diagrams</li></ul></div>
-        <div class="rings"><h3>On the data flow</h3><div class="ring-row"><div class="ring">6.0</div></div></div>
-      </section>
-    </div>
-  </div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team · Shoreline Analytics</title>
+<meta name="description" content="Five people, one pipeline: who built which stage, from the satellite scenes to the dashboard.">
+<meta name="theme-color" content="#0C2530">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('sa-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <button class="ibtn" id="menu" type="button" aria-label="Open navigation"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+  <a class="brand" href="index.html" aria-label="Shoreline Analytics, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 20c3-3 5-3 8 0s5 3 8 0 5-3 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 25c3-3 5-3 8 0s5 3 8 0 5-3 8 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".45"/><path d="M16 5v19" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--accent)"/></svg><span><b>Shoreline Analytics</b><small>PostGIS · Alexandria coast · EPSG:32636</small></span></a>
+  <span class="sp"></span>
+  <div class="search" role="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search the documentation"><kbd>/</kbd><div class="hits" id="hits" role="listbox"></div></div>
+  <button class="ibtn" id="theme" type="button" aria-label="Switch light and dark theme"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 11.5A7 7 0 018.5 3.5a7 7 0 108 8z"/></svg></button>
+</header>
+<div class="shell">
+  <aside class="nav" aria-label="Documentation"><nav><h6>Start</h6><a href="index.html"><i></i>Overview</a><a href="team.html" aria-current="page"><i></i>Team</a><h6>Method</h6><a href="method.html"><i></i>Methodology</a><a href="limits.html"><i></i>Findings and limits</a><h6>Results</h6><a href="results.html"><i></i>Results explorer</a><h6>Database</h6><a href="model.html"><i></i>Data model</a><a href="dictionary.html"><i></i>Data dictionary</a><a href="flow.html"><i></i>Data flow</a><a href="operations.html"><i></i>Run guide</a></nav>
+    <div class="stamp">Data version <b>five-year</b><br>2018 · 2020 · 2022 · 2024 · 2026<br>Results are <b>provisional</b><br>Built 7 December 2026</div></aside>
+  <main id="main">
+    <p class="kicker">People</p><h1>Team</h1><p class="lede">Five people, one pipeline: who built which stage, from the satellite scenes to the dashboard.</p>
+    <p>The project is the graduation work of a five-person team on the Digital Egypt Pioneers Initiative (DEPI) Data Engineering track in Alexandria, under the guidance of instructor <strong>Mohamed Hamed</strong>. Each member owns one stage of the pipeline; the process numbers match the <a href="flow.html">data flow diagram</a>.</p><div class="card" style="margin-bottom:14px"><span class="tag">Process 1.0</span><h3>Asmaa</h3><p style="font-weight:600;color:var(--ink);margin-bottom:6px">Data ingestion</p><p>Brings the Sentinel-2 scenes into the pipeline.</p><ul style="margin:10px 0 0"><li>Ingestion of the Sentinel-2 scenes</li></ul></div><div class="card" style="margin-bottom:14px"><span class="tag">Process 2.0 · 3.0</span><h3>Doha</h3><p style="font-weight:600;color:var(--ink);margin-bottom:6px">Shoreline extraction and transect rates</p><p>Turns scenes into shorelines, measures them along transects and checks them against Landsat.</p><ul style="margin:10px 0 0"><li>Shoreline extraction, 2018 to 2026</li><li>Transect offsets, trend and end-point rates, 2024 audit</li><li>Landsat 9 cross-sensor check for 2026</li></ul></div><div class="card" style="margin-bottom:14px"><span class="tag">Process 4.0 · 5.0</span><h3>Hagar</h3><p style="font-weight:600;color:var(--ink);margin-bottom:6px">PostGIS database, risk class, confidence score</p><p>Designs the database, loads the team’s results with checks, and calculates risk and confidence.</p><ul style="margin:10px 0 0"><li>Schema, constraints, views and the loader</li><li>Multiple-testing correction and trend labels</li><li>Risk class and six-part confidence score</li><li>This documentation</li></ul></div><div class="card" style="margin-bottom:14px"><span class="tag">Process 6.0</span><h3>Nourhan</h3><p style="font-weight:600;color:var(--ink);margin-bottom:6px">Dashboard</p><p>Shows the results on a map and in charts for decision makers.</p><ul style="margin:10px 0 0"><li>Dashboard on top of the database views</li></ul></div><div class="card" style="margin-bottom:14px"><span class="tag">Process 6.0</span><h3>Shahd</h3><p style="font-weight:600;color:var(--ink);margin-bottom:6px">API and deployment</p><p>Serves the database to the dashboard and puts the system online.</p><ul style="margin:10px 0 0"><li>API on the database views</li><li>Deployment</li></ul></div><div class="callout info"><b>Where the database fits</b><p>Everything upstream (scenes, shorelines, offsets) is delivered as files. The database is the single place where those files meet, are checked against each other, and become the risk class and confidence score that the API and dashboard read.</p></div>
+    <div class="pager"><a class="prev" href="index.html"><span>Previous</span><b>Overview</b></a><a class="next" href="method.html"><span>Next</span><b>Methodology</b></a></div>
+  </main>
+  <aside class="toc" aria-label="On this page"><h6>On this page</h6><nav></nav></aside>
 </div>
-</body></html>
+<footer><span><b>Shoreline Analytics</b> · DEPI graduation project · Alexandria, Egypt</span><span>Sentinel-2 shorelines, PostgreSQL 17 + PostGIS 3.5 · all results provisional until independent validation</span></footer>
+
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

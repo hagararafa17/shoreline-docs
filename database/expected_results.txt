@@ -1,0 +1,18 @@
+What you should see after the loader and 05 (from a full test run on PostgreSQL 16 with the same files)
+
+Loader output:
+  Read: 157 transects (142 assessed, 15 not), 785 observations, 20 transects flagged for review, 3 validation rows
+  In database: {'transects': 157, 'transect_observations': 785, 'transect_rates': 142, 'cross_sensor_validation': 3}
+  Risk assessments written: 142
+
+SELECT * FROM shoreline.v_sector_risk ORDER BY sector_name;
+  Corniche Infill : 46 transects | stable 37 | erosion 4 | accretion 5 | high risk 4 (2 trusted) | median rate 0.142 | mean confidence 0.523 | to review 3
+  Eastern Harbour : 27 transects | stable 21 | erosion 3 | accretion 3 | high risk 3 (3 trusted) | median rate -0.001 | mean confidence 0.565 | to review 2
+  Montaza Bay     : 69 transects | stable 38 | erosion 2 | accretion 29 | high risk 2 (1 trusted) | median rate 0.707 | mean confidence 0.530 | to review 12
+
+Risk classes (142): VERY_LOW 21 | LOW 16 | MODERATE 96 | HIGH 9 | VERY_HIGH 0
+Confidence bands (142): HIGH 0 | MEDIUM 22 | LOW 120
+Significant transects (adjusted p < 0.05): 0
+Transect T0008: rate -1.90 m/yr, HIGH risk, confidence 0.699 (MEDIUM)
+
+The sector counts equal the team's own sector summary (linear_trend_summary_by_sector_2018_2026_REVISED.csv).

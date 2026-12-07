@@ -1,0 +1,7 @@
+pandas
+numpy
+geopandas
+sqlalchemy
+psycopg2-binary
+shapely
+pyogrio
